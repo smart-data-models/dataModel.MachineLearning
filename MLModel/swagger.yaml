@@ -1,52 +1,105 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    MLModel: 
-      $ref: "https://smart-data-models.github.io/dataModel.MachineLearning/MLModel/model.yaml#/MLModel"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MachineLearning/MLModel/swagger.yaml
 info:
-  description:  |
-    Data model for compilation of the elements of a machine learning model.
   title: MLModel
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - MLModel
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MachineLearning/MLModel/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MachineLearning/MLModel/examples/example-normalized.jsonld"
+  description: Data model for compilation of the elements of a machine learning model.
+  version: 0.0.2
+externalDocs:
+  description: MLModel data model
+  url: https://github.com/smart-data-models/dataModel.MachineLearning/tree/master/MLModel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMLModelEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - MLModel
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/MLModel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MachineLearning/MLModel/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:MLModel:01
+                    type: MLModel
+                    algorithm: k-means
+                    description: Predicts water consumption based on …
+                    dockerImage: Docker image containing the model
+                    inputAttributes:
+                    - minFlow
+                    - maxFlow
+                    - waterConsumption
+                    name: Water consumption prediction
+                    outputAttributes:
+                    - consumptionNextDay
+                    - consumptionNextWeek
+                    version: '12'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MachineLearning/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MachineLearning/MLModel/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:MLModel:01
+                    type: MLModel
+                    algorithm:
+                      type: Property
+                      value: k-means
+                    description:
+                      type: Property
+                      value: 'Predicts water consumption based '
+                    dockerImage:
+                      type: Property
+                      value: Docker image containing the model
+                    inputAttributes:
+                      type: Property
+                      value:
+                      - minFlow
+                      - maxFlow
+                      - waterConsumption
+                    name:
+                      type: Property
+                      value: Water consumption prediction
+                    outputAttributes:
+                      type: Property
+                      value:
+                      - consumptionNextDay
+                      - consumptionNextWeek
+                    version:
+                      type: Property
+                      value: '12'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MachineLearning/master/context.jsonld
+components:
+  schemas:
+    MLModel:
+      $ref: https://smart-data-models.github.io/dataModel.MachineLearning/MLModel/model.yaml#/MLModel

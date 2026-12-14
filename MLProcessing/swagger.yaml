@@ -1,52 +1,75 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    MLProcessing: 
-      $ref: "https://smart-data-models.github.io/dataModel.MachineLearning/MLProcessing/model.yaml#/MLProcessing"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MachineLearning/MLProcessing/swagger.yaml
 info:
-  description:  |
-    Data model for compilation of the elements about the execution of a machine learning model.
   title: MLProcessing
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - MLProcessing
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MachineLearning/MLProcessing/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MachineLearning/MLProcessing/examples/example-normalized.jsonld"
+  description: Data model for compilation of the elements about the execution of a machine learning model.
+  version: 0.0.2
+externalDocs:
+  description: MLProcessing data model
+  url: https://github.com/smart-data-models/dataModel.MachineLearning/tree/master/MLProcessing
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMLProcessingEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - MLProcessing
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/MLProcessing'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MachineLearning/MLProcessing/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:MLProcessing:01
+                    type: MLProcessing
+                    refMLModel: urn:ngsi-ld:MLModel:01
+                    refSubscriptionQuery: urn:ngsi-ld:SubscriptionQuery:01
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MachineLearning/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MachineLearning/MLProcessing/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:MLProcessing:01
+                    type: MLProcessing
+                    refMLModel:
+                      type: string
+                      value: urn:ngsi-ld:MLModel:01
+                    refSubscriptionQuery:
+                      type: string
+                      value: urn:ngsi-ld:SubscriptionQuery:01
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MachineLearning/master/context.jsonld
+components:
+  schemas:
+    MLProcessing:
+      $ref: https://smart-data-models.github.io/dataModel.MachineLearning/MLProcessing/model.yaml#/MLProcessing
