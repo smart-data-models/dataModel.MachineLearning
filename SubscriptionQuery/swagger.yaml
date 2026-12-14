@@ -1,52 +1,103 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SubscriptionQuery: 
-      $ref: "https://smart-data-models.github.io/dataModel.MachineLearning/SubscriptionQuery/model.yaml#/SubscriptionQuery"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.MachineLearning/SubscriptionQuery/swagger.yaml
 info:
-  description:  |
-    Subscription Query model for Machine Learning models
   title: SubscriptionQuery
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SubscriptionQuery
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MachineLearning/SubscriptionQuery/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.MachineLearning/SubscriptionQuery/examples/example-normalized.jsonld"
+  description: Subscription Query model for Machine Learning models
+  version: 0.0.2
+externalDocs:
+  description: SubscriptionQuery data model
+  url: https://github.com/smart-data-models/dataModel.MachineLearning/tree/master/SubscriptionQuery
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSubscriptionQueryEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SubscriptionQuery
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SubscriptionQuery'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MachineLearning/SubscriptionQuery/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Subscription:01
+                    type: SubscriptionQuery
+                    entities:
+                    - type: WaterConsumption
+                    notification:
+                      attributes:
+                      - consumptionNextDay
+                      - consumptionNextWeek
+                      format: keyValues
+                      endpoint:
+                        uri: http://my-domain-name
+                        accept: application/json
+                    q: refCity==urn:ngsi-ld:City:Valbonne
+                    watchedAttributes:
+                    - consumptionNextDay
+                    - consumptionNextWeek
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MachineLearning/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.MachineLearning/SubscriptionQuery/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Subscription:01
+                    type: SubscriptionQuery
+                    entities:
+                      type: Property
+                      value:
+                      - type: WaterConsumption
+                    notification:
+                      type: Property
+                      value:
+                        attributes:
+                        - consumptionNextDay
+                        - consumptionNextWeek
+                        format: keyValues
+                        endpoint:
+                          uri: http://my-domain-name
+                          accept: application/json
+                    q:
+                      type: Property
+                      value: refCity==urn:ngsi-ld:City:Valbonne
+                    watchedAttributes:
+                      type: Property
+                      value:
+                      - consumptionNextDay
+                      - consumptionNextWeek
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.MachineLearning/master/context.jsonld
+components:
+  schemas:
+    SubscriptionQuery:
+      $ref: https://smart-data-models.github.io/dataModel.MachineLearning/SubscriptionQuery/model.yaml#/SubscriptionQuery
